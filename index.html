@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Radar — a bilingual overview of the latest artificial intelligence and technology news.">
+  <meta name="theme-color" content="#101827">
+  <title>AI Radar — AI & Technology News</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="AI Radar home"><span class="brand-mark">◎</span> AI <b>RADAR</b></a>
+    <nav aria-label="Main navigation">
+      <a href="#latest" data-i18n="navLatest">Latest</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+    </nav>
+    <div class="header-actions">
+      <button id="languageToggle" class="language-toggle" type="button" aria-label="Change language">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">YOUR SIGNAL IN THE AI NOISE</p>
+        <h1 data-i18n="headline">The world of AI.<br><span>One clear radar.</span></h1>
+        <p class="hero-lead" data-i18n="lead">A curated overview of artificial intelligence, robotics and the technologies shaping tomorrow.</p>
+        <a class="hero-link" href="#latest" data-i18n="explore">Explore the latest <span>↘</span></a>
+      </div>
+      <div class="radar-art" aria-hidden="true">
+        <div class="radar-ring ring-one"></div><div class="radar-ring ring-two"></div>
+        <div class="radar-ring ring-three"></div><div class="radar-sweep"></div>
+        <span class="radar-dot dot-one"></span><span class="radar-dot dot-two"></span>
+        <span class="radar-dot dot-three"></span><span class="radar-center"></span>
+      </div>
+      <div class="hero-meta"><span data-i18n="updated">A clearer view of what's next</span><span>AI · TECH · FUTURE</span></div>
+    </section>
+
+    <section id="latest" class="content-section">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-i18n="liveDesk">THE NEWS DESK</p><h2 data-i18n="latestHeading">Latest signals</h2></div>
+        <label class="search-wrap"><span class="sr-only" data-i18n="searchLabel">Search articles</span><input id="searchInput" type="search" placeholder="Search stories…" data-i18n-placeholder="searchPlaceholder"></label>
+      </div>
+      <div class="filters" id="categoryFilters" aria-label="Filter by category"></div>
+      <div id="articleGrid" class="article-grid" aria-live="polite"></div>
+      <p id="emptyState" class="empty-state" hidden data-i18n="empty">No stories match your search.</p>
+      <p class="demo-note" data-i18n="demoNote">Demo content for the first version. Automated news collection will be added in the next phase.</p>
+    </section>
+
+    <section id="about" class="about-section">
+      <p class="eyebrow" data-i18n="aboutEyebrow">WHY AI RADAR</p>
+      <h2 data-i18n="aboutHeading">Less noise. More signal.</h2>
+      <p data-i18n="aboutText">AI Radar is an independent project designed to make important developments in AI and technology easier to follow. Stories will be sourced, checked and summarized with clear links to the original publishers.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="./"><span class="brand-mark">◎</span> AI <b>RADAR</b></a><span>© <span id="year"></span> AI Radar</span><span data-i18n="footerNote">Independent technology briefing</span></footer>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
