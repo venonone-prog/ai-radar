@@ -1,0 +1,44 @@
+{
+  "feeds": [
+    {
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml",
+      "category": "AI"
+    },
+    {
+      "name": "NVIDIA Blog",
+      "url": "https://blogs.nvidia.com/feed/",
+      "category": "Hardware"
+    },
+    {
+      "name": "arXiv — Quantum Physics",
+      "url": "https://export.arxiv.org/rss/quant-ph",
+      "category": "Quantum"
+    },
+    {
+      "name": "Quantum",
+      "url": "https://quantum-journal.org/feed/",
+      "category": "Quantum"
+    },
+    {
+      "name": "arXiv — Artificial Intelligence",
+      "url": "https://export.arxiv.org/rss/cs.AI",
+      "category": "AI"
+    },
+    {
+      "name": "arXiv — Robotics",
+      "url": "https://export.arxiv.org/rss/cs.RO",
+      "category": "Robotics"
+    },
+    {
+      "name": "arXiv — Machine Learning",
+      "url": "https://export.arxiv.org/rss/cs.LG",
+      "category": "AI"
+    },
+    {
+      "name": "arXiv — Software Engineering",
+      "url": "https://export.arxiv.org/rss/cs.SE",
+      "category": "Software"
+    }
+  ]
+}
