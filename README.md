@@ -5,11 +5,14 @@ A bilingual (English/Czech) static website starter for GitHub Pages.
 ## Included in this first version
 - Responsive landing page
 - EN/CS language switch
-- Search and category filters
+- Search and category filters, including quantum computing and hardware
+- RSS/Atom ingestion for AI, quantum computing, robotics, hardware and software
+- Generated `data/news.json` with source links, dates and publisher-provided excerpts
+- Scheduled GitHub Actions collection with a reviewable pull request
 - Sample article cards with links to original publishers
 - GitHub Actions workflow for automatic deployment to GitHub Pages
 
-**Important:** The six stories are demo content, not live news. Automated RSS/API ingestion, AI summaries and the autonomous developer agent are intentionally not enabled yet.
+**News pipeline:** The site now reads `data/news.json`, generated from public RSS/Atom feeds. If the file is empty or unavailable, the original demo cards remain as a fallback. Feed excerpts are not AI-generated summaries, and Czech text currently falls back to the original English text where no translation exists.
 
 ## 1. Create the GitHub repository
 1. Sign in to GitHub as `venonone-prog`.
@@ -47,12 +50,20 @@ python -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
-## 5. Next implementation milestones
-1. Replace demo cards with a curated RSS/API ingestion pipeline.
-2. Store source metadata and article summaries in a generated JSON file.
-3. Add AI summarization with source attribution and duplicate detection.
-4. Add automated tests (Playwright) and a preview/staging workflow.
-5. Add the AI Web Developer agent. It should work on a branch, run tests and open a pull request. Human approval remains required before production deployment.
+## 5. RSS news engine
+
+- Edit `data/feeds.json` to add or remove trusted RSS/Atom sources.
+- Run locally with `python scripts/fetch_news.py`.
+- Run parser tests with `python -m unittest discover -s tests -v`.
+- GitHub Actions runs the collector every six hours and can also be started manually from the Actions tab.
+- Collected updates are proposed in a pull request on `automation/news-feed`; they do not deploy until reviewed and merged.
+- Quantum coverage currently includes arXiv quantum physics and Quantum journal feeds. Article categories include `Quantum` and `Hardware`.
+
+## 6. Next implementation milestones
+1. Verify feed reliability and refine the source list.
+2. Add AI summarization, bilingual translation and source attribution with strict factual grounding.
+3. Add browser-based tests and a preview/staging workflow.
+4. Add the AI Web Developer agent. It should work on a branch, run tests and open a pull request. Human approval remains required before production deployment.
 
 ## Security
 - Never commit API keys, passwords or GitHub tokens.
