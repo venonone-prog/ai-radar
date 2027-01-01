@@ -5,7 +5,7 @@ const translations = {
     lead:"A curated overview of artificial intelligence, robotics and the technologies shaping tomorrow.",
     explore:"Explore the latest",updated:"A clearer view of what's next",liveDesk:"THE NEWS DESK",
     latestHeading:"Latest signals",searchLabel:"Search articles",searchPlaceholder:"Search stories…",
-    empty:"No stories match your search.",demoNote:"Demo content for the first version. Automated news collection will be added in the next phase.",
+    empty:"No stories match your search.",demoNote:"News collected automatically from public RSS and Atom feeds. Summaries are publisher-provided excerpts; follow the source link for the full story.",
     aboutEyebrow:"WHY AI RADAR",aboutHeading:"Less noise. More signal.",
     aboutText:"AI Radar is an independent project designed to make important developments in AI and technology easier to follow. Stories will be sourced, checked and summarized with clear links to the original publishers.",
     footerNote:"Independent technology briefing",all:"All"
@@ -16,13 +16,13 @@ const translations = {
     lead:"Výběr novinek z umělé inteligence, robotiky a technologií, které formují budoucnost.",
     explore:"Prozkoumat novinky",updated:"Jasnější pohled na to, co přichází",liveDesk:"REDAKCE",
     latestHeading:"Nejnovější signály",searchLabel:"Hledat články",searchPlaceholder:"Hledat novinky…",
-    empty:"Vyhledávání neodpovídá žádným článkům.",demoNote:"Ukázkový obsah první verze. Automatické získávání zpráv doplníme v další fázi.",
+    empty:"Vyhledávání neodpovídá žádným článkům.",demoNote:"Novinky se automaticky načítají z veřejných RSS a Atom kanálů. Jde o výňatky od vydavatelů; celý článek najdete v původním zdroji.",
     aboutEyebrow:"PROČ AI RADAR",aboutHeading:"Méně šumu. Více podstatných informací.",
     aboutText:"AI Radar je nezávislý projekt, jehož cílem je zpřístupnit důležité novinky ze světa AI a technologií. Články budou mít uvedený zdroj, kontrolu a stručné shrnutí s odkazem na původního vydavatele.",
     footerNote:"Nezávislý přehled technologických novinek",all:"Vše"
   }
 };
-const articles = [
+const demoArticles = [
   {id:1,category:"AI",date:"2026-12-08",source:"AI Radar demo",url:"https://openai.com/news/",title:{en:"How frontier AI is changing the way people work",cs:"Jak pokročilá AI mění způsob, jakým lidé pracují"},summary:{en:"A sample editorial card showing how a concise, source-linked news summary will appear.",cs:"Ukázková karta článku. Ostré zprávy budou obsahovat stručné shrnutí a odkaz na původní zdroj."}},
   {id:2,category:"Robotics",date:"2026-12-07",source:"AI Radar demo",url:"https://deepmind.google/discover/blog/",title:{en:"Robotics moves closer to useful everyday applications",cs:"Robotika se přibližuje praktickému každodennímu využití"},summary:{en:"A sample story slot for developments in humanoid robots, automation and embodied AI.",cs:"Ukázkové místo pro novinky o humanoidních robotech, automatizaci a fyzické AI."}},
   {id:3,category:"Business",date:"2026-12-06",source:"AI Radar demo",url:"https://www.microsoft.com/en-us/research/",title:{en:"The business models emerging around AI products",cs:"Jaké obchodní modely vznikají kolem AI produktů"},summary:{en:"A sample card for market analysis, investment announcements and AI adoption.",cs:"Ukázková karta pro analýzy trhu, investiční oznámení a zavádění AI ve firmách."}},
@@ -30,9 +30,10 @@ const articles = [
   {id:5,category:"AI",date:"2026-12-04",source:"AI Radar demo",url:"https://www.anthropic.com/news",title:{en:"A practical guide to evaluating AI assistants",cs:"Praktický průvodce hodnocením AI asistentů"},summary:{en:"A sample explainer slot for comparisons, benchmarks and responsible AI use.",cs:"Ukázkové místo pro srovnání, benchmarky a odpovědné používání AI."}},
   {id:6,category:"Robotics",date:"2026-12-03",source:"AI Radar demo",url:"https://www.nvidia.com/en-us/research/",title:{en:"Simulation is accelerating the development of robots",cs:"Simulace urychlují vývoj robotů"},summary:{en:"A sample card for research and engineering advances in robotics.",cs:"Ukázková karta pro výzkumné a technické pokroky v robotice."}}
 ];
+let articles = demoArticles.slice();
 let language = "en", activeCategory = "All";
 const grid = document.querySelector("#articleGrid"), filters = document.querySelector("#categoryFilters");
-const categories = ["All","AI","Robotics","Business","Software"];
+const categories = ["All","AI","Quantum","Robotics","Hardware","Business","Software"];
 function renderFilters(){
   filters.innerHTML = "";
   categories.forEach(cat=>{
@@ -74,3 +75,27 @@ document.querySelector("#languageToggle").addEventListener("click",()=>{language
 document.querySelector("#searchInput").addEventListener("input",renderArticles);
 document.querySelector("#year").textContent=new Date().getFullYear();
 applyLanguage();
+
+
+async function loadLiveNews(){
+  try {
+    const response = await fetch("data/news.json", {cache:"no-store"});
+    if (!response.ok) throw new Error("News feed unavailable");
+    const payload = await response.json();
+    if (!payload || !Array.isArray(payload.articles) || payload.articles.length === 0) {
+      throw new Error("News feed is empty");
+    }
+    articles = payload.articles.map((item, index) => ({
+      ...item,
+      id: item.id || index,
+      title: {en: item.title?.en || "", cs: item.title?.cs || item.title?.en || ""},
+      summary: {en: item.summary?.en || item.title?.en || "", cs: item.summary?.cs || item.summary?.en || item.title?.en || ""}
+    })).filter(item => item.title.en && item.url);
+    if (!articles.length) throw new Error("No valid articles in news feed");
+    renderFilters();
+    renderArticles();
+  } catch (error) {
+    console.warn("AI Radar is showing its local demo fallback:", error);
+  }
+}
+loadLiveNews();

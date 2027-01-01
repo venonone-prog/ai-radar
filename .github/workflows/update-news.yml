@@ -1,0 +1,50 @@
+name: Update AI Radar news
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: news-ingestion
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test RSS parser
+        run: python -m unittest discover -s tests -v
+
+      - name: Collect RSS and Atom feeds
+        run: python scripts/fetch_news.py
+
+      - name: Open or update news review pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/news-feed
+          delete-branch: false
+          commit-message: "chore: update AI Radar news feed"
+          title: "Automated news feed update"
+          body: |
+            This pull request contains the latest items collected from the configured RSS and Atom sources.
+
+            - Includes AI, quantum computing, robotics, hardware and software sources.
+            - Duplicate URLs are removed.
+            - Original publisher links are retained.
+            - Review the collected items before merging to the live site.
+          add-paths: |
+            data/news.json
